@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>SmartRetail AI: сайт и демо</title>
+<meta name="claude:search" content="Сайт учебного проекта SmartRetail AI с рабочим демо для маленького магазина. Посетитель пробивает товары с нарисованной полки, проводит чек, переключает дни, видит остатки, прогноз спроса и совет по закупке, проверяет карточку товара на ошибки. Бирюзовый фон, витрина с товарами и жёлтые ценники. Другие названия: учёт склада, касса, inventory app demo, landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1c1a);--ink:light-dark(#0d2321,#e8f4f2);--soft:light-dark(#4b605d,#a3bbb7);--pane:light-dark(#e6f3f0,#12302c);--line:light-dark(#bcd6d1,#2a4b46);--teal:light-dark(#0b6e66,#5cc9bd);--field:light-dark(#0b6e66,#084a45);--wall:light-dark(#085851,#063832);--tag:#ffd84d;--bad:light-dark(#c8371d,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,54px)}h3{font-size:28px}p{margin:0;max-width:66ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.btn{min-height:46px;padding:10px 20px;border:0;border-radius:8px;background:var(--tag);color:#0d2321;font-weight:700}
+.btn.q{background:transparent;border:1.5px solid currentColor;color:inherit;font-weight:500}.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--tag);outline-offset:3px;box-shadow:0 0 0 3px #0d2321}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--field);color:#fff;padding-top:18px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;margin-bottom:clamp(24px,4vw,48px)}
+nav b{font:800 28px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;margin-right:auto}
+nav a{color:#fff;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+h1{font-size:clamp(44px,6.6vw,80px);line-height:.95}.top p{font-size:17px}
+.shelf{background:var(--wall);border-radius:10px 10px 0 0;padding:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));box-shadow:inset 0 26px 40px -22px #0008}
+.sku{appearance:none;border:0;background:none;color:#fff;padding:14px 0 0;display:grid;grid-template-rows:156px auto;text-align:left}
+.goods{display:grid;align-content:end;justify-items:center;position:relative;padding:0 12px}
+.row{display:flex;justify-content:center;height:108px}.row svg{width:clamp(34px,5.4vw,66px);height:108px;flex:none;margin-inline:-1px;overflow:visible;transition:transform .15s}
+.row.back{position:absolute;bottom:26px;filter:brightness(.72)}.row.front{position:relative}
+.sku:hover .front svg:last-child{transform:translateY(-8px)}.ghost{opacity:.22;filter:grayscale(1)}
+.rail{background:linear-gradient(#f4faf9 0 10px,#c3d9d5 10px);padding:0 10px 12px;display:flex;justify-content:center}
+.tag{background:var(--tag);color:#0d2321;width:min(100%,236px);margin-top:16px;padding:8px 12px;border-radius:3px;display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:baseline;box-shadow:0 2px 0 #0003}
+.tag b{font:800 34px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;white-space:nowrap}.tag span{font-size:15px;line-height:1.2}.tag i{grid-column:1/-1;font-style:normal;font-size:14px;font-weight:700}
+.low .tag{background:#fff}.low .tag i{color:#c8371d}
+.hint{margin-top:14px;font-size:14px;color:#d5ebe7;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px}.hint a{color:#fff;font-size:17px;font-weight:700;padding:8px 0;text-underline-offset:5px}
+@media(max-width:700px){.top{grid-template-columns:1fr}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.sku{grid-template-rows:136px auto}.row,.row svg{height:92px}.row svg{width:36px}.rail{padding-inline:5px}.tag{padding:7px 8px}.tag b{font-size:27px}nav b{flex-basis:100%}nav{column-gap:20px}}
+</style>
+<header class="band hero"><div class="in">
+<nav aria-label="Разделы"><b>SmartRetail AI</b><a href="#kassa">Демо</a><a href="#prognoz">Прогноз</a><a href="#dannye">Данные</a><a href="#proekt">Проект</a></nav>
+<div class="top"><h1>Полка покажет, что пора закупить</h1>
+<p>Приложение с AI-помощником для магазинов у дома, небольших торговых точек и кофеен. Нажмите на товар, чтобы добавить его в чек.</p></div>
+<div class="shelf" id="shelf"></div>
+<div class="hint"><a href="#kassa" id="go"></a><span>Это рабочее демо. Товары, цены и продажи условные.</span></div>
+</div></header>
+
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 56px;align-items:stretch}
+.slip{color-scheme:light;background:#fff;color:#0d2321;padding:24px 22px 34px;box-shadow:0 10px 30px #0d232126;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
+.left{background:var(--pane);margin:calc(-1*clamp(36px,5vw,72px)) 0;padding:clamp(36px,5vw,72px) clamp(14px,3vw,36px)}
+.ln{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed #9db5b1}
+.ln div{display:flex;align-items:center;gap:4px}.ln button{width:44px;height:44px;border:0;background:#e6f3f0;border-radius:8px;font-size:20px}.ln span{min-width:24px;text-align:center}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0;font-weight:700}.sum b{font:800 40px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
+.empty{padding:22px 0;color:#4b605d}.acts{display:flex;flex-wrap:wrap;gap:10px}.slip .btn.main{background:#0b6e66;color:#fff}
+.ck{display:flex;gap:12px;align-items:center;min-height:44px;margin:8px 0}.ck input{width:22px;height:22px;flex:none;accent-color:#0b6e66}
+.say{margin-top:14px;min-height:50px;font-size:15px}
+.adv{list-style:none;margin:18px 0 0;padding:0}.adv li{display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:center;padding:18px 0;border-top:2px solid var(--line)}.adv p{color:var(--soft);font-size:15px}
+.adv .ok{color:var(--soft);display:block}
+.days{border-top:2px solid var(--line);padding-top:20px;margin-top:10px}.log{margin-top:14px}.stat{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:18px}.stat .big{display:block;font-size:46px}.stat span{font-size:15px;color:var(--soft)}
+@media(max-width:820px){.desk{grid-template-columns:1fr}.left{margin:calc(-1*clamp(36px,5vw,72px)) calc(-1*max(5vw,16px)) 0;padding-inline:max(5vw,16px)}}
+</style>
+<main>
+<section class="band" id="kassa"><div class="in desk">
+<div class="left"><div class="slip"><h3>Чек</h3><div id="cart"></div>
+<div class="sum">Итого <b id="total"></b></div>
+<label class="ck" for="weak"><input type="checkbox" id="weak">Слабый интернет: чек уйдёт на сервер дважды</label>
+<div class="acts"><button class="btn main" id="pay">Провести чек</button><button class="btn q" id="undo">Вернуть последний</button></div>
+<p class="say" id="say" role="status"></p></div></div>
+<div><h2>Совет по закупке</h2>
+<ul class="adv" id="adv"></ul>
+<div class="days"><h3 id="day"></h3>
+<label class="ck" for="auto"><input type="checkbox" id="auto">Заказывать по совету каждый день</label>
+<div class="acts"><button class="btn" id="next">Следующий день</button><button class="btn q" id="week">Прожить неделю</button><button class="btn q" id="reset">Начать заново</button></div>
+<p class="log" id="log" role="status"></p>
+<div class="stat"><div><b class="big" id="sold"></b><span>продано, шт.</span></div><div><b class="big" id="lost"></b><span>не хватило покупателям, шт.</span></div></div>
+</div></div>
+</div></section>
+
+<style>
+.fc{background:var(--field);color:#fff}.fc .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 56px;align-items:end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}.chips button{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid #ffffff80;background:none}.chips [aria-pressed=true]{background:var(--tag);color:#0d2321;border-color:var(--tag);font-weight:700}
+.bars{--h:220px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,1.4vw,16px);height:290px;align-items:end}
+.bars div{display:grid;justify-items:center;align-content:end;height:100%;gap:6px;font-size:15px}.bars i{display:block;width:100%;background:#8fcfc6;border-radius:4px 4px 0 0;transition:height .3s}.bars .pk i{background:var(--tag)}.bars b{font-size:17px}
+.calc{display:grid;gap:14px}.calc .big{font-size:clamp(46px,6vw,76px)}.calc p{font-size:17px}
+@media(max-width:820px){.fc .in{grid-template-columns:1fr}.bars{--h:170px;height:230px}}
+</style>
+<section class="band fc" id="prognoz"><div class="in">
+<div><h2>Прогноз на семь дней</h2><div class="chips" id="chips"></div><div class="bars" id="bars"></div></div>
+<div class="calc"><h3>Когда заказывать</h3><b class="big" id="rop"></b><p id="ropt"></p><p>Прогноз на каждый день недели — среднее за последние четыре такие дня. Дни, когда товара не хватило, в расчёт не идут: они занижают спрос.</p></div>
+</div></section>
+
+<style>
+.dq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.dq form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}.dq form label{font-weight:500}.w{grid-column:1/-1}
+.dq input{width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.pre .btn{padding:8px 14px}
+.chk{list-style:none;margin:0;padding:0}.chk li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}.chk svg{width:30px;height:30px}.chk b{display:block}.chk span{color:var(--soft)}.chk .no span{color:var(--bad)}
+.flow{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}.flow div{background:var(--pane);padding:20px 18px 20px 38px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%,20px 50%);margin-right:-12px}.flow div:last-child{background:var(--field);color:#fff;margin:0}.flow span{font-size:15px}
+@media(max-width:820px){.dq{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:6px}.flow div{clip-path:none;padding:16px;margin:0}}
+</style>
+<section class="band" id="dannye"><div class="in dq">
+<div><h2>Плохие данные не проходят</h2><p style="margin-top:14px">Прогноз точен, только если точны карточки и чеки. Измените поля и посмотрите, что найдёт проверка.</p>
+<div class="pre" id="pre"></div>
+<form id="form" novalidate><label class="w" for="fn">Название<input id="fn" autocomplete="off"></label><label class="w" for="fb">Штрихкод EAN-13<input id="fb" inputmode="numeric" autocomplete="off"></label><label for="fp">Цена, ₸<input id="fp" inputmode="decimal" autocomplete="off"></label><label for="fq">Остаток, шт.<input id="fq" inputmode="numeric" autocomplete="off"></label><div class="w"><button class="btn" id="add">Добавить в справочник</button><p class="say" id="fs" role="status"></p></div></form></div>
+<ul class="chk" id="chk"></ul>
+<div class="flow"><div><h3>Сбор</h3><span>чеки, сканер, файлы Excel</span></div><div><h3>Валидация</h3><span>формат, типы, обязательные поля</span></div><div><h3>Очистка</h3><span>дубли и единицы измерения</span></div><div><h3>Хранение</h3><span>база PostgreSQL и прогноз</span></div></div>
+</div></section>
+
+<style>
+.pr{background:var(--pane)}.goal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:30px 0 44px}.goal .big{display:block;font-size:clamp(64px,10vw,124px);color:var(--teal);line-height:.9}
+.plan{display:grid;gap:8px;margin-top:20px}.plan div{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:center}.tr{display:block;height:40px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0/calc(100%/7) 100%}.tr i{display:flex;align-items:center;height:40px;padding:0 12px;background:var(--teal);color:#fff;border-radius:4px;font-style:normal;font-size:14px;white-space:nowrap}.tr .y{background:var(--tag);color:#0d2321}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:48px}.two ul{margin:14px 0 0;padding:0;list-style:none}.two li{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-top:1px solid var(--line)}.two li b{white-space:nowrap}
+footer{background:var(--wall);color:#fff}footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center}footer b{font:800 30px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
+@media(max-width:700px){.goal{gap:14px;grid-template-columns:1.5fr 1fr 1fr}.goal .big{font-size:60px}.goal span{font-size:14px;line-height:1.3;display:block}.plan div{grid-template-columns:1fr;gap:4px;margin-bottom:8px}.two{grid-template-columns:1fr}.tr i{font-size:13px;padding:0 8px}}
+</style>
+<section class="band pr" id="proekt"><div class="in">
+<h2>Цель проекта — меньше пустых полок</h2>
+<p style="margin-top:14px">Лишний товар замораживает деньги, а нехватка уводит покупателя. Проект проверит решение на пилоте.</p>
+<div class="goal"><div><b class="big">−20%</b><span>отсутствующих товаров за время пилота</span></div><div><b class="big">4</b><span>месяца до первой версии, MVP</span></div><div><b class="big">20</b><span>магазинов в пилоте</span></div></div>
+<h3>План на семь месяцев, спринт — две недели</h3>
+<div class="plan" id="plan"></div>
+<div class="two"><div><h3>Как измерим результат</h3><ul><li>Ошибка прогноза, WAPE <b>до 25%</b></li><li>Записи без пропусков <b>от 98%</b></li><li>Магазины, активные каждую неделю <b>от 70%</b></li></ul></div>
+<div><h3>Чего в первой версии не будет</h3><ul><li>Бухгалтерии и налогов</li><li>Интернет-магазина и доставки</li><li>Автоматической отправки заказов поставщику</li></ul></div></div>
+</div></section>
+</main>
+<footer class="band"><div class="in"><b>SmartRetail AI</b><span>Учебный проект по IT-менеджменту. Цели и сроки плановые.</span></div></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gw"><stop offset="0" stop-color="#d9f3ff"/><stop offset="1" stop-color="#7cc3e6"/></linearGradient>
+<symbol id="water" viewBox="0 0 60 100"><path d="M24 4h12v9H24z" fill="#1f6fb2"/><path d="M25 13h10c0 9 11 11 11 24v55q0 6-6 6H20q-6 0-6-6V37c0-13 11-15 11-24z" fill="url(#gw)"/><path d="M14 46h32v24H14z" fill="#fff"/><path d="M14 60q8-7 16 0t16 0v10H14z" fill="#2f8fd0"/><path d="M18 34v58" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></symbol>
+<symbol id="milk" viewBox="0 0 60 100"><path d="M14 14h32v7H14z" fill="#dfe9f2"/><path d="M14 21h32l5 15H9z" fill="#fff"/><path d="M9 36h42v62H9z" fill="#f8fbff"/><path d="M39 36h12v62H39zM46 21l5 15H39z" fill="#d3e0ec"/><path d="M9 62q11-10 21 0t21 0v36H9z" fill="#3f7fd6"/><path d="M39 63q6 4 12-1v36H39z" fill="#2f65b4"/></symbol>
+<symbol id="bread" viewBox="0 0 60 100"><path d="M5 60q0-16 25-16t25 16q0 7-4 9v25q0 4-4 4H13q-4 0-4-4V69q-4-2-4-9z" fill="#c9803a"/><path d="M10 61q0-12 20-12t20 12q0 4-4 6v26H14V67q-4-2-4-6z" fill="#f3cd8f"/><path d="M42 52q8 3 8 9 0 4-4 6v26h-6z" fill="#e0b06a"/><g fill="#d9a35c"><circle cx="22" cy="66" r="2"/><circle cx="31" cy="76" r="2.4"/><circle cx="21" cy="84" r="2"/><circle cx="34" cy="60" r="1.6"/></g></symbol>
+<symbol id="coffee" viewBox="0 0 60 100"><path d="M11 22h38l3 74q0 2-2 2H10q-2 0-2-2z" fill="#6b3f2a"/><path d="M41 22h8l3 74q0 2-2 2H42z" fill="#4c2a1b"/><path d="M11 13h38v10H11z" fill="#8a5a3f"/><path d="M14 44h32v34H14z" fill="#f4e6d2"/><ellipse cx="30" cy="61" rx="8" ry="12" fill="#6b3f2a" transform="rotate(25 30 61)"/><path d="M34 51q-8 9-7 20" stroke="#f4e6d2" stroke-width="2.5" fill="none"/></symbol>
+<symbol id="choc" viewBox="0 0 60 100"><path d="M12 26h36v72H12z" fill="#9e2148"/><path d="M39 26h9v72h-9z" fill="#751434"/><path d="M14 10h32v18H14z" fill="#5b3221"/><path d="M14 19h32M30 10v17" stroke="#7d4a33" stroke-width="2"/><path d="M12 28l6-5 6 5 6-5 6 5 6-5 6 5v6H12z" fill="#e7e9ea"/><path d="M18 50h20v28H18z" fill="#ffd9a0"/><path d="M28 50v28M18 64h20" stroke="#9e2148" stroke-width="2"/></symbol>
+<symbol id="juice" viewBox="0 0 60 100"><path d="M34 12h10v9H34z" fill="#3f8f4a"/><path d="M10 20h40v78H10z" fill="#ffb02e"/><path d="M40 20h10v78H40z" fill="#e88f14"/><circle cx="27" cy="60" r="14" fill="#ff7a1a"/><circle cx="27" cy="60" r="10" fill="#ffc46b"/><path d="M27 50v20M17 60h20M20 53l14 14M34 53L20 67" stroke="#ff7a1a" stroke-width="1.8"/><path d="M10 20h30v9H10z" fill="#fff3d6"/></symbol>
+</defs></svg>
+
+<script>
+{
+const $=i=>document.getElementById(i),D=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'],S=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const P=[
+{id:'water',n:'Вода 0,5 л',p:250,w:[9,8,9,10,24,13,11],lead:3,safe:10,pack:12,st:46},
+{id:'milk',n:'Молоко 1 л',p:620,w:[8,7,8,8,9,9,7],lead:2,safe:6,pack:6,st:44},
+{id:'bread',n:'Хлеб',p:220,w:[14,14,14,15,17,17,14],lead:1,safe:8,pack:10,st:60},
+{id:'coffee',n:'Кофе 250 г',p:3900,w:[2,2,2,2,2,2,2],lead:5,safe:3,pack:4,st:19},
+{id:'choc',n:'Шоколад 90 г',p:650,w:[5,5,5,6,8,7,6],lead:4,safe:6,pack:10,st:28},
+{id:'juice',n:'Сок 1 л',p:890,w:[4,4,4,5,7,6,5],lead:3,safe:5,pack:6,st:48}];
+const by=Object.fromEntries(P.map(p=>[p.id,p]));
+const fresh=()=>({d:3,n:1,seed:7,sel:'water',st:Object.fromEntries(P.map(p=>[p.id,p.st])),h:Object.fromEntries(P.map(p=>[p.id,p.w.map(x=>[x+1,x-1,x,x])])),today:{},cart:{water:2,milk:1},ord:[],last:[],sold:0,lost:0,say:'',log:'',auto:false,weak:false,cat:[],f:['Вода 500мл','2000000000015','-50','']});
+let s=fresh();
+const nf=x=>Math.round(x).toLocaleString('ru-RU'),mean=a=>a.reduce((x,y)=>x+y,0)/a.length,sumv=o=>Object.values(o).reduce((a,b)=>a+b,0);
+const avg=id=>mean(s.h[id].map(mean)),rop=id=>Math.round(avg(id)*by[id].lead+by[id].safe),on=id=>s.ord.filter(o=>o.id===id).reduce((a,o)=>a+o.q,0);
+const need=id=>{const p=by[id];if(s.st[id]+on(id)>rop(id))return 0;return Math.max(1,Math.ceil((avg(id)*(p.lead+7)+p.safe-s.st[id]-on(id))/p.pack))*p.pack};
+const rnd=()=>(s.seed=(s.seed*16807)%2147483647)/2147483647;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
+
+function draw(){
+ $('shelf').innerHTML=P.map(p=>{const q=s.st[p.id],cap=avg(p.id)*(p.lead+7)+p.safe,k=q?Math.min(8,Math.max(1,Math.ceil(q/cap*8))):0,f=Math.min(4,k),low=q<=rop(p.id),pic=(n,c='')=>`<svg class="${c}" aria-hidden="true"><use href="#${p.id}"/></svg>`.repeat(n);
+ const note=!q?'Нет на полке':on(p.id)?`В пути ${on(p.id)} шт.`:low?'Пора заказать':`Осталось дней: ${Math.floor(q/avg(p.id))}`;
+ return `<button class="sku ${low?'low':''}" id="b-${p.id}" data-a="${p.id}" aria-label="Добавить в чек: ${p.n}, осталось ${q}"><span class="goods"><span class="row back">${pic(k-f)}</span><span class="row front">${k?pic(f):pic(4,'ghost')}</span></span><span class="rail"><span class="tag"><span>${p.n}<br>${nf(p.p)} ₸</span><b>${q} шт.</b><i>${note}</i></span></span></button>`}).join('');
+ const c=Object.entries(s.cart);
+ $('cart').innerHTML=c.length?c.map(([id,q])=>`<div class="ln"><div>${by[id].n}</div><div><button data-m="${id}" aria-label="Убрать: ${by[id].n}">−</button><span>${q}</span><button data-a="${id}" aria-label="Добавить: ${by[id].n}">+</button></div><b>${nf(q*by[id].p)}</b></div>`).join(''):'<p class="empty">Чек пуст. Нажмите на товар на полке.</p>';
+ $('total').textContent=nf(c.reduce((a,[id,q])=>a+q*by[id].p,0))+' ₸';
+ {const k=sumv(s.cart);$('go').textContent=k?`В чеке ${k} ${plural(k,'товар','товара','товаров')}, открыть чек`:'Открыть чек'}
+ $('pay').disabled=!c.length;$('undo').disabled=!s.last.length;$('say').textContent=s.say;$('weak').checked=s.weak;$('auto').checked=s.auto;
+ const A=P.filter(p=>need(p.id));
+ $('adv').innerHTML=A.length?A.map(p=>`<li><div><h3>${p.n}: ${need(p.id)} шт.</h3><p>Осталось ${s.st[p.id]}, заказывать нужно при ${rop(p.id)}. Поставка за ${p.lead} дн.</p></div><button class="btn" data-o="${p.id}">Заказать</button></li>`).join(''):'<li class="ok">Запаса хватает по всем товарам. Переключите день, и появятся новые советы.</li>';
+ $('day').textContent=`${D[s.d]}, день ${s.n}`;$('log').textContent=s.log||'Переключите день: покупатели заберут товар, а заказы приедут.';$('sold').textContent=nf(s.sold);$('lost').textContent=nf(s.lost);
+ $('chips').innerHTML=P.map(p=>`<button data-s="${p.id}" aria-pressed="${s.sel===p.id}">${p.n}</button>`).join('');
+ const F=[...Array(7)].map((_,i)=>{const d=(s.d+1+i)%7;return[S[d],Math.round(mean(s.h[s.sel][d]))]}),mx=Math.max(...F.map(x=>x[1])),flat=F.every(x=>x[1]===mx);
+ $('bars').innerHTML=F.map(([d,v])=>`<div class="${v===mx&&!flat?'pk':''}"><b>${v}</b><i style="height:calc(var(--h)*${v/mx})"></i>${d}</div>`).join('');
+ const p=by[s.sel],a=avg(p.id),as=(Math.round(a*10)/10).toLocaleString('ru-RU');
+ $('rop').textContent=`${as} × ${p.lead} + ${p.safe} = ${rop(p.id)}`;
+ $('ropt').textContent=`${p.n}: в среднем ${as} шт. в день, поставка идёт ${p.lead} дн., страховой запас ${p.safe} шт. Когда на полке остаётся ${rop(p.id)}, пора заказывать.`;
+}
+function order(id){const q=need(id);if(q)s.ord.push({id,q,in:by[id].lead});return q}
+function day(){
+ if(s.auto)P.forEach(p=>order(p.id));
+ let sold=0,lost=0,got=[];
+ for(const p of P){const want=Math.max(0,Math.round(p.w[s.d]*(.8+rnd()*.4))-(s.today[p.id]||0)),q=Math.min(want,s.st[p.id]);s.st[p.id]-=q;sold+=q;lost+=want-q;
+  if(want===q){const h=s.h[p.id][s.d];h.shift();h.push(q+(s.today[p.id]||0))}}
+ const was=D[s.d];s.today={};s.last=[];s.d=(s.d+1)%7;s.n++;
+ s.ord=s.ord.filter(o=>{if(--o.in>0)return true;s.st[o.id]+=o.q;got.push(`${by[o.id].n}, ${o.q} шт.`);return false});
+ for(const id in s.cart){s.cart[id]=Math.min(s.cart[id],s.st[id]);if(!s.cart[id])delete s.cart[id]}
+ s.sold+=sold;s.lost+=lost;s.log=`${was}: продано ${sold} шт.`+(lost?`, не хватило ${lost} шт.`:'')+(got.length?`. Приехало: ${got.join('; ')}`:'')+'.';
+ return[sold,lost]}
+
+// data check
+const code=x=>{const t=[...x].reduce((a,c,i)=>a+c*(i%2?3:1),0);return x+(10-t%10)%10};
+const CAT=P.map((p,i)=>({n:p.n,b:code('20000000000'+(i+1))}));
+const norm=t=>t.toLowerCase().replace(/ё/g,'е').replace(/,/g,'.').replace(/(\d+(?:\.\d+)?)\s*л(?![а-я])/g,(_,x)=>x*1000+'мл').replace(/(\d+(?:\.\d+)?)\s*кг/g,(_,x)=>x*1000+'г').replace(/[^a-zа-я0-9]/g,'');
+const num=t=>t.trim()===''?NaN:Number(t.replace(/\s/g,'').replace(',','.'));
+const PRE=[['Дубль и ошибки',['Вода 500мл','2000000000015','-50','']],['Опечатка в штрихкоде',['Печенье 200 г','2000000000104','480','24']],['Верная карточка',['Печенье 200 г',code('200000000010'),'480','24']]];
+function check(){
+ const[n,b,p,q]=s.f.map(x=>x.trim()),all=[...CAT,...s.cat],miss=[['название',n],['штрихкод',b],['цена',p],['остаток',q]].filter(x=>!x[1]).map(x=>x[0]);
+ const okb=/^\d{13}$/.test(b)&&code(b.slice(0,12))===b,pr=num(p),qt=num(q),dup=all.find(x=>x.b===b)||(n&&all.find(x=>norm(x.n)===norm(n)));
+ const R=[['Полнота',!miss.length,miss.length?'Не заполнено: '+miss.join(', '):'Все обязательные поля заполнены'],
+ ['Штрихкод',okb,okb?'13 цифр, контрольная цифра сходится':!/^\d{13}$/.test(b)?'Нужно ровно 13 цифр':`Контрольная цифра должна быть ${code(b.slice(0,12))[12]}`],
+ ['Цена',pr>0,pr>0?'Число больше нуля':'Цена должна быть числом больше нуля'],
+ ['Остаток',Number.isInteger(qt)&&qt>=0,Number.isInteger(qt)&&qt>=0?'Целое число, не отрицательное':'Нужно целое число от нуля'],
+ ['Уникальность',!dup,dup?`Такой товар уже есть: ${dup.n}`:'Совпадений в справочнике нет']];
+ $('chk').innerHTML=R.map(([a,ok,t])=>`<li class="${ok?'':'no'}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="${ok?'#0b6e66':'#c8371d'}"/><path d="${ok?'M8 15l5 5 9-10':'M10 10l10 10M20 10L10 20'}" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${a}</b><span>${esc(t)}</span></div></li>`).join('');
+ return R.every(r=>r[1])}
+const FI=['fn','fb','fp','fq'],fill=()=>{FI.forEach((id,i)=>$(id).value=s.f[i]);check()};
+$('pre').innerHTML=PRE.map((x,i)=>`<button class="btn q" data-p="${i}">${x[0]}</button>`).join('');
+FI.forEach((id,i)=>$(id).addEventListener('input',e=>{s.f[i]=e.target.value;$('fs').textContent='';check()}));
+$('form').addEventListener('submit',e=>{e.preventDefault();if(check()){s.cat.push({n:s.f[0].trim(),b:s.f[1].trim()});$('fs').textContent=`Карточка «${s.f[0].trim()}» принята. Повторно её добавить нельзя.`;check()}else $('fs').textContent='Карточка не сохранена. Исправьте отмеченные поля.'});
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const{a,m,o,s:sel,p}=t.dataset,fid=t.id;
+ if(a){s.sel=a;if((s.cart[a]||0)<s.st[a]){s.cart[a]=(s.cart[a]||0)+1;s.say=`${by[a].n}: в чеке ${s.cart[a]} шт.`}else s.say=`${by[a].n}: на полке больше нет.`}
+ else if(m){if(!--s.cart[m])delete s.cart[m];s.say=''}
+ else if(o){const q=order(o);s.log=`Заказ принят: ${by[o].n}, ${q} шт. Приедет через ${by[o].lead} дн.`}
+ else if(sel)s.sel=sel;
+ else if(p){s.f=[...PRE[p][1]];$('fs').textContent='';fill();return}
+ else if(fid==='pay'){const id=Math.floor(Math.random()*65536).toString(16).toUpperCase().padStart(4,'0'),c=s.cart,q=sumv(c);for(const k in c){s.st[k]-=c[k];s.today[k]=(s.today[k]||0)+c[k]}s.sold+=q;s.last.push({id,c});s.cart={};s.say=s.weak?`Сервер получил чек ${id} дважды, узнал повтор по ключу и провёл один раз.`:`Чек ${id} проведён. С полки снято ${q} ${plural(q,'товар','товара','товаров')}.`}
+ else if(fid==='undo'){const l=s.last.pop();for(const k in l.c){s.st[k]+=l.c[k];s.today[k]-=l.c[k]}s.sold-=sumv(l.c);s.say=`Возврат по чеку ${l.id}: товары снова на полке.`}
+ else if(fid==='next')day();
+ else if(fid==='week'){let a=0,b=0;for(let i=0;i<7;i++){const r=day();a+=r[0];b+=r[1]}s.log=`Прошла неделя: продано ${a} шт., не хватило ${b} шт.`+(s.auto?' Заказы шли по совету.':b?' Попробуйте начать заново и включить заказ по совету.':'')}
+ else if(fid==='reset'){const{f,cat}=s;s={...fresh(),f,cat}}
+ else return;
+ draw();const back=fid?$(fid):document.querySelector(`[data-${a?'a':m?'m':o?'o':'s'}="${a||m||o||sel}"]`);if(a&&t.closest('#cart'))document.querySelector(`#cart [data-a="${a}"]`)?.focus();else back?.focus({preventScroll:true})});
+$('weak').addEventListener('change',e=>{s.weak=e.target.checked});$('auto').addEventListener('change',e=>{s.auto=e.target.checked});
+$('plan').innerHTML=[['Учёт и остатки',0,2,'4 спринта'],['Сканер и импорт Excel',2,1,'2 спринта'],['Прогноз и советы',3,1,'2 спринта'],['Пилот в магазинах',4,3,'3 месяца',1]].map(([n,a,w,t,y])=>`<div><span><b>${n}</b>, ${t}</span><span class="tr"><i class="${y?'y':''}" style="margin-left:${a/7*100}%;width:${w/7*100}%"></i></span></div>`).join('');
+const start=d=>{if(d&&d.st)s={...fresh(),...d};fill();draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>s);start();if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);
+}
+</script>
+</body>
+</html>
